@@ -2,6 +2,19 @@
 
 An intelligent Wordle solver that uses algorithms combining frequency analysis and information theory to efficiently guess Wordle words. The solver achieves high success rates through a hybrid approach of letter frequency scoring and entropy maximization.
 
+## Results
+
+Measured with `python benchmark.py` against every one of the 2,315 Wordle answers:
+
+| Metric | Value |
+|---|---|
+| Solved within 6 guesses | 99.91 % (2,313 of 2,315) |
+| Mean guesses (solved games) | 3.623 |
+| Distribution (1 / 2 / 3 / 4 / 5 / 6 guesses) | 1 / 115 / 880 / 1,094 / 204 / 19 |
+| Missed | `eager`, `poker` |
+
+The run is deterministic, so the numbers above reproduce exactly.
+
 ## Features
 
 - **Intelligent AI Guesser**: Uses frequency analysis and entropy calculations to make optimal guesses
@@ -28,7 +41,7 @@ git clone https://github.com/TommasoVezzoli/wordle_solver.git
 
 2. Install required dependencies:
 ```bash
-pip install pyyaml rich
+pip install -r requirements.txt
 ```
 
 3. Ensure you have the word list file (`allowed_words.yaml`) in the project directory. This should correspond to the official list of words from the original Wordle game by NY Times.
@@ -90,10 +103,12 @@ Runs the solver automatically against randomly selected words to evaluate perfor
 ```
 wordle_solver/
 ├── game.py              # Main game controller and CLI
-├── guesser.py           # AI solver implementation
+├── guesser.py           # Solver: frequency scoring + entropy
 ├── wordle.py            # Wordle game logic
-├── allowed_words.yaml   # Word list (2,315 words)
-└── README.md           # This file
+├── benchmark.py         # Runs the solver on every answer
+├── tests/               # pytest suite
+├── allowed_words.yaml   # Word list (2,315 answers)
+└── README.md
 ```
 
 ### Key Components
@@ -126,18 +141,12 @@ When few candidates remain, the solver:
 ## Example Output
 
 ```bash
-$ python game.py --r 100 --p
-
-arose
-++a++
-later
-++te-
-chime
-chime
-
-Proportion of words guessed correctly: 94.00%
-Average number of guesses: 4.1500
-Total execution time: 12.34 seconds
+$ python benchmark.py
+Answers tested:   2315
+Solved in <= 6:   99.91%
+Mean guesses:     3.623 (solved games)
+Distribution:     1: 1, 2: 115, 3: 880, 4: 1094, 5: 204, 6: 19
+Failed:           ['eager', 'poker']
 ```
 
 ## Dependencies
@@ -146,11 +155,13 @@ Total execution time: 12.34 seconds
 - PyYAML (`pip install pyyaml`)
 - Rich (`pip install rich`) - for console formatting
 
-## Contributing
+## Tests
 
-Contributions are welcome! Areas for improvement:
-- Alternative starting word strategies
-- Enhanced disambiguation algorithms
-- Performance optimizations
-- Additional game modes
-- More User-friendly interface
+```bash
+pip install pytest
+pytest tests -q
+```
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
