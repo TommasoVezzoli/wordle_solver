@@ -1,3 +1,4 @@
+import os
 from random import choice, seed
 import yaml
 from collections import Counter
@@ -7,7 +8,7 @@ class Wordle():
     global ALLOWED_GUESSES, word_list
     ALLOWED_GUESSES = 6
     yaml.SafeLoader.add_constructor('tag:yaml.org,2002:bool', lambda loader, node: loader.construct_scalar(node))
-    word_list = yaml.load(open('allowed_words.yaml'), Loader=yaml.SafeLoader)
+    word_list = yaml.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'allowed_words.yaml')), Loader=yaml.SafeLoader)
 
     
     # comment this out for development, use for testing / marking

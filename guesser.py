@@ -1,3 +1,4 @@
+import os
 from random import choice
 import yaml
 from rich.console import Console
@@ -8,7 +9,7 @@ import math
 class Guesser:
     def __init__(self, manual):
         yaml.SafeLoader.add_constructor('tag:yaml.org,2002:bool', lambda loader, node: loader.construct_scalar(node))
-        self.word_list = yaml.load(open('allowed_words.yaml'), Loader=yaml.SafeLoader)
+        self.word_list = yaml.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'allowed_words.yaml')), Loader=yaml.SafeLoader)
         self.manual = manual
         self.console = Console()
         self.tried = []
